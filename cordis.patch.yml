@@ -1,0 +1,9 @@
+# @neoiw/dsh-translate bundle patch — inserts the plugin row into a profile's
+# composition. The row references the package by name so Node resolution finds
+# the installed code (installed via `dsh plugin add` or pnpm).
+#
+# DSH-Translate is a fork of dsh-think-translate 1.2.28 (MIT, UncleK and
+# contributors); see LICENSE and README.md for attribution.
+- insert:
+    - id: neoiw-dsh-translate
+      name: '@neoiw/dsh-translate'

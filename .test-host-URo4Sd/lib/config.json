@@ -1,0 +1,1 @@
+{"chain":["custom"],"providers":{"google":{"enabled":false},"bing":{"enabled":false},"openai":{"enabled":false},"custom":{"type":"openai","enabled":true,"model":"first","baseURL":"https://fixture.invalid/v1","apiKey":"fixture-private-key"}}}

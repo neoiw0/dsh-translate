@@ -1,0 +1,43 @@
+{
+  "glossary": {
+    "enabled": true,
+    "builtin": false,
+    "entries": {}
+  },
+  "localModel": {
+    "idleMinutes": 5
+  },
+  "chain": [
+    "custom"
+  ],
+  "fallback": {
+    "enabled": false,
+    "chain": [
+      "google",
+      "bing"
+    ]
+  },
+  "providers": {
+    "google": {
+      "type": "google",
+      "enabled": false
+    },
+    "bing": {
+      "type": "bing",
+      "enabled": false
+    },
+    "openai": {
+      "type": "openai",
+      "enabled": false,
+      "baseURL": "http://localhost:11434/v1",
+      "model": "qwen2.5:7b-instruct"
+    },
+    "custom": {
+      "type": "openai",
+      "enabled": true,
+      "model": "model-39-edit-first",
+      "baseURL": "https://fixture.invalid/v1",
+      "apiKeyRef": "DSH_XLATE_89DA578D37D34835AA3990C977E08A6F"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "glossary": {
+    "enabled": false,
+    "builtin": false,
+    "entries": {
+      "zh-CN": [
+        {
+          "source": "agent",
+          "target": "代理"
+        }
+      ],
+      "ja": [
+        {
+          "source": "agent",
+          "target": "エージェント"
+        }
+      ]
+    }
+  },
+  "localModel": {
+    "idleMinutes": 5
+  },
+  "chain": [
+    "custom"
+  ],
+  "fallback": {
+    "enabled": false,
+    "chain": [
+      "google",
+      "bing"
+    ]
+  },
+  "providers": {
+    "google": {
+      "type": "google",
+      "enabled": false
+    },
+    "bing": {
+      "type": "bing",
+      "enabled": false
+    },
+    "openai": {
+      "type": "openai",
+      "enabled": false,
+      "baseURL": "http://localhost:11434/v1",
+      "model": "qwen2.5:7b-instruct"
+    },
+    "custom": {
+      "type": "openai",
+      "enabled": true,
+      "model": "first",
+      "baseURL": "https://fixture.invalid/v1",
+      "apiKeyRef": "DSH_XLATE_2C44FBF819904318B4CF8EFE18A6C2A0"
+    }
+  }
+}

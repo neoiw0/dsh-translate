@@ -1,0 +1,50 @@
+{
+  "glossary": {
+    "enabled": true,
+    "builtin": false,
+    "entries": {
+      "zh-CN": [
+        {
+          "source": "agent",
+          "target": "智能体"
+        }
+      ]
+    }
+  },
+  "localModel": {
+    "idleMinutes": 5
+  },
+  "chain": [
+    "custom"
+  ],
+  "fallback": {
+    "enabled": false,
+    "chain": [
+      "google",
+      "bing"
+    ]
+  },
+  "providers": {
+    "google": {
+      "type": "google",
+      "enabled": false
+    },
+    "bing": {
+      "type": "bing",
+      "enabled": false
+    },
+    "openai": {
+      "type": "openai",
+      "enabled": false,
+      "baseURL": "http://localhost:11434/v1",
+      "model": "qwen2.5:7b-instruct"
+    },
+    "custom": {
+      "type": "openai",
+      "enabled": true,
+      "model": "first",
+      "baseURL": "https://fixture.invalid/v1",
+      "apiKeyRef": "DSH_XLATE_4F7BE2302AA54C8780E07F955271254D"
+    }
+  }
+}

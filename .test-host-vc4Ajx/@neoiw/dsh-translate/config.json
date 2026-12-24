@@ -1,0 +1,44 @@
+{
+  "glossary": {
+    "enabled": true,
+    "builtin": false,
+    "entries": {}
+  },
+  "localModel": {
+    "idleMinutes": 5
+  },
+  "chain": [
+    "custom"
+  ],
+  "fallback": {
+    "enabled": false,
+    "chain": [
+      "google",
+      "bing"
+    ]
+  },
+  "providers": {
+    "google": {
+      "type": "google",
+      "enabled": false
+    },
+    "bing": {
+      "type": "bing",
+      "enabled": false
+    },
+    "openai": {
+      "type": "openai",
+      "enabled": false,
+      "baseURL": "https://fixture.invalid/v1",
+      "model": "first",
+      "apiKeyRef": "DSH_XLATE_1378A71F027D4FA788C6D54A23035FCC"
+    },
+    "custom": {
+      "type": "openai",
+      "enabled": true,
+      "model": "first",
+      "baseURL": "https://fixture.invalid/v1",
+      "apiKeyRef": "DSH_XLATE_BD719D5B0F0E4D458074C813740E5202"
+    }
+  }
+}

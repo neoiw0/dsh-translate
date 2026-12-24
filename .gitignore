@@ -1,0 +1,11 @@
+# Local runtime state, generated with defaults on first run
+config.json
+lib/config.json
+lib/config.json.corrupt-*
+node_modules/
+
+demo/demo_combined.mp4
+
+# Release artifacts: the tarball gets published, never committed
+*.tgz
+*.tgz.sha256
