@@ -10,8 +10,7 @@
 - 版本：`2.0.0`（基于上游 `1.2.28`）
 - 许可：MIT（见 [LICENSE](LICENSE)，同时保留原作者版权声明）
 
-> 上游的 9 份原始 README（含各语言版本）完整保留在 [`docs/upstream/`](docs/upstream/)，
-> 便于对照上游功能与历史说明。
+> 上游原始 README（英文与中文）存档在 [docs/upstream/](docs/upstream/)，便于对照上游功能。
 
 ---
 

@@ -12,7 +12,7 @@ architecture and the vast majority of the code come from upstream; this project 
 - version: `2.0.0` (based on upstream `1.2.28`)
 - license: MIT (see [LICENSE](LICENSE) — the original copyright notice is kept)
 
-> Upstream's nine original READMEs are preserved verbatim under [`docs/upstream/`](docs/upstream/).
+> Upstream's original English and Chinese READMEs are archived under [`docs/upstream/`](docs/upstream/) for comparison.
 
 ---
 
