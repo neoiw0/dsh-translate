@@ -9,3 +9,7 @@ demo/demo_combined.mp4
 # Release artifacts: the tarball gets published, never committed
 *.tgz
 *.tgz.sha256
+
+# Fixture leftovers: host-security.test.mjs creates a private mkdtemp directory
+# per test. It removes it recursively, but a crashed run can still leave debris.
+.test-host-*/

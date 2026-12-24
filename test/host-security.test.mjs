@@ -1,6 +1,6 @@
 import { it } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtemp, mkdir, readdir, copyFile, writeFile, readFile, unlink, rmdir } from 'node:fs/promises'
+import { mkdtemp, mkdir, readdir, copyFile, writeFile, readFile, unlink, rmdir, rm } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { Readable } from 'node:stream'
@@ -14,19 +14,13 @@ async function host(t, config, { failStorage = false, lateCredentials = false, c
   const profileConfig = join(profileConfigDir, 'config.json')
   await mkdir(lib)
   t.after(async () => {
-    // The fixture owns only regular files it created; no recursive deletion.
-    for (const entry of await readdir(lib, { withFileTypes: true })) {
-      assert.equal(entry.isFile(), true)
-      await unlink(join(lib, entry.name))
-    }
-    await rmdir(lib)
-    await unlink(profileConfig).catch(error => { if (error.code !== 'ENOENT') throw error })
-    // A scoped package name ('@neoiw/dsh-translate') makes this two levels deep,
-    // so remove the deepest level first and then its parent scope directory.
-    await rmdir(profileConfigDir).catch(error => { if (error.code !== 'ENOENT') throw error })
-    await rmdir(dirname(profileConfigDir)).catch(error => { if (error.code !== 'ENOENT' && error.code !== 'ENOTEMPTY') throw error })
-    await unlink(join(dir, 'package.json'))
-    await rmdir(dir)
+    // mkdtemp() handed this fixture a private directory under the repository
+    // root, so the entire subtree belongs to the fixture. Remove it recursively:
+    // the previous per-entry rmdir() sequence leaked a directory whenever the
+    // host wrote something the cleanup did not enumerate (e.g. the profile
+    // config under '@neoiw/dsh-translate/'), which piled up .test-host-* debris
+    // in the repository on failing runs.
+    await rm(dir, { recursive: true, force: true })
   })
   for (const entry of await readdir(join(root, 'lib'))) if (entry.endsWith('.js')) await copyFile(join(root, 'lib', entry), join(lib, entry))
   await copyFile(join(root, 'package.json'), join(dir, 'package.json'))
